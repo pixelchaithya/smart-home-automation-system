@@ -1,21 +1,26 @@
 
-public class Fan extends SmartDevice {
+public class Fan extends SmartDevice implements Adjustable {
 
     private int speed;
 
-    public Fan(int id, String name) {
-        super(id, name);
+    public Fan(int deviceId, String deviceName) {
+        super(deviceId, deviceName);
         speed = 1;
     }
 
-    public void setSpeed(int speed) {
-        if (speed < 1 || speed > 5) {
+    @Override
+    public void adjustSetting(int value) {
+        if (value >= 1 && value <= 5) {
+            speed = value;
+            System.out.println("Fan speed set to " + speed + ".");
+        } else {
             System.out.println("Fan speed must be between 1 and 5.");
-            return;
         }
+    }
 
-        this.speed = speed;
-        System.out.println("Fan speed set to " + speed + ".");
+    @Override
+    public String getSettingDescription() {
+        return "Fan Speed: " + speed;
     }
 
     @Override
@@ -31,9 +36,11 @@ public class Fan extends SmartDevice {
     }
 
     @Override
-    public void displayStatus() {
-        System.out.println(getDeviceName() + " | " +
-                (isOn() ? "ON" : "OFF") +
-                " | Speed: " + speed);
+    public void displayDetails() {
+        System.out.println("Device ID: " + deviceId);
+        System.out.println("Device Name: " + deviceName);
+        System.out.println("Status: " + (isOn ? "ON" : "OFF"));
+        System.out.println(getSettingDescription());
     }
 }
+
