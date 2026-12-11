@@ -1,21 +1,27 @@
 
-public class Light extends SmartDevice {
+public class Light extends SmartDevice implements Adjustable {
 
     private int brightness;
 
-    public Light(int id, String name) {
-        super(id, name);
+    public Light(int deviceId, String deviceName) {
+        super(deviceId, deviceName);
         brightness = 50;
     }
 
-    public void setBrightness(int brightness) {
-        if (brightness < 0 || brightness > 100) {
+    @Override
+    public void adjustSetting(int value) {
+        if (value >= 0 && value <= 100) {
+            brightness = value;
+            System.out.println("Light brightness set to "
+                    + brightness + "%.");
+        } else {
             System.out.println("Brightness must be between 0 and 100.");
-            return;
         }
+    }
 
-        this.brightness = brightness;
-        System.out.println("Light brightness set to " + brightness + "%.");
+    @Override
+    public String getSettingDescription() {
+        return "Brightness: " + brightness + "%";
     }
 
     @Override
@@ -31,9 +37,10 @@ public class Light extends SmartDevice {
     }
 
     @Override
-    public void displayStatus() {
-        System.out.println(getDeviceName() + " | " +
-                (isOn() ? "ON" : "OFF") +
-                " | Brightness: " + brightness + "%");
+    public void displayDetails() {
+        System.out.println("Device ID: " + deviceId);
+        System.out.println("Device Name: " + deviceName);
+        System.out.println("Status: " + (isOn ? "ON" : "OFF"));
+        System.out.println(getSettingDescription());
     }
 }
